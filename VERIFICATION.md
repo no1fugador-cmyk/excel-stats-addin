@@ -11,22 +11,22 @@
 | aov1.p | 2.90743e-06 | 2.90743e-06 | 4.88365e-17 | 一致 |
 | aov1.ssb | 6.1015 | 6.1015 | 0 | 一致 |
 | aov1.ssw | 0.827833 | 0.827833 | 0 | 一致 |
-| aov2nr.FA | 623.4 | 623.4 | 9.09495e-13 | 一致 |
-| aov2nr.FB | 52 | 52 | 2.41585e-13 | 一致 |
-| aov2nr.pA | 1.09852e-07 | 1.09852e-07 | 1.96121e-17 | 一致 |
-| aov2nr.pB | 0.000109581 | 0.000109581 | 1.66425e-17 | 一致 |
+| aov2nr.FA | 623.4 | 623.4 | 4.54747e-13 | 一致 |
+| aov2nr.FB | 52 | 52 | 3.41061e-13 | 一致 |
+| aov2nr.pA | 1.09852e-07 | 1.09852e-07 | 1.96128e-17 | 一致 |
+| aov2nr.pB | 0.000109581 | 0.000109581 | 1.72659e-17 | 一致 |
 | aov2nr.ssA | 173.167 | 173.167 | 2.84217e-14 | 一致 |
 | aov2nr.ssB | 21.6667 | 21.6667 | 1.24345e-13 | 一致 |
-| aov2nr.ssE | 0.833333 | 0.833333 | 9.99201e-16 | 一致 |
+| aov2nr.ssE | 0.833333 | 0.833333 | 7.77156e-16 | 一致 |
 | aov2r.FA | 36.0208 | 36.0208 | 1.20792e-13 | 一致 |
 | aov2r.FAB | 0.395833 | 0.395833 | 2.66454e-15 | 一致 |
-| aov2r.FB | 221.021 | 221.021 | 3.97904e-13 | 一致 |
+| aov2r.FB | 221.021 | 221.021 | 3.41061e-13 | 一致 |
 | aov2r.pA | 8.47461e-06 | 8.47461e-06 | 7.18962e-18 | 一致 |
 | aov2r.pAB | 0.681592 | 0.681592 | 1.66533e-15 | 一致 |
 | aov2r.pB | 4.30369e-09 | 4.30369e-09 | 3.3213e-17 | 一致 |
 | aov2r.ssA | 7.68444 | 7.68444 | 2.66454e-14 | 一致 |
 | aov2r.ssAB | 0.0844444 | 0.0844444 | 5.55112e-16 | 一致 |
-| aov2r.ssB | 23.5756 | 23.5756 | 4.26326e-14 | 一致 |
+| aov2r.ssB | 23.5756 | 23.5756 | 3.55271e-14 | 一致 |
 | aov2r.ssE | 1.28 | 1.28 | 0 | 一致 |
 | ci.lower | 12.021 | 12.021 | 6.57252e-14 | 一致 |
 | ci.upper | 12.7456 | 12.7456 | 6.21725e-14 | 一致 |
@@ -169,43 +169,6 @@
 | xr.xLcl | 9.95935 | 9.95935 | 0 | 一致 |
 | xr.xUcl | 10.059 | 10.059 | 0 | 一致 |
 | xr.xbarbar | 10.0092 | 10.0092 | 0 | 一致 |
-
-## 検証の詳細メモ
-
-- 検証日：2026-12-05
-- 実行環境：Node.js v24.22.1（stats.js の実行）、Python 3.12 + scipy 1.18.1 + statsmodels 0.15.0（期待値）
-- 再現手順：`verify/` で `python expected.py` → `node test_stats.js` → `python compare.py`
-  （本ファイルの表は compare.py が生成。UI の実行経路は `node ui_smoke_test.js` で全24手法を確認済み）
-
-### 手法ごとの照合方法
-
-| 手法 | 照合先 |
-|---|---|
-| 分布関数（正規/t/カイ二乗/F の CDF・逆関数） | scipy.stats の cdf/ppf |
-| スチューデント化範囲分布 CDF・逆関数 | scipy.stats.studentized_range |
-| 記述統計量 | numpy（平均・不偏分散・分位数）+ scipy.stats.skew / kurtosis（bias=False） |
-| 度数分布 | numpy.histogram（JS と同じ階級境界） |
-| Grubbs 検定 | 統計量 G は算術計算を numpy で再計算。臨界値は t 分布（scipy）経由の理論式で算出し、公表されている臨界値表（n=10, α=0.05 で 2.176）とも整合。p値は t 変換 + Bonferroni 型近似のため、臨界値との自己整合で確認（G=臨界値のとき p=α になること） |
-| Jarque-Bera | scipy.stats.jarque_bera（JS のモーメント比ベースの定義と一致することを確認） |
-| 相関／スピアマン | scipy.stats.pearsonr / spearmanr |
-| 偏相関 | numpy で相関行列を逆行列化する独立計算（scipy 本体に偏相関関数がないため） |
-| t検定（1標本・2標本・対応あり） | scipy.stats.ttest_1samp / ttest_ind / ttest_rel |
-| F検定（等分散性） | scipy.stats.f 分布による手計算 |
-| マン=ホイットニーU／ウィルコクソン | scipy.stats.mannwhitneyu（asymptotic, use_continuity=True）／ wilcoxon（approx, correction=True） |
-| 符号検定 | scipy.stats.binomtest |
-| カイ二乗（適合度・独立性） | scipy.stats.chisquare / chi2_contingency（correction=False） |
-| フィッシャー正確確率 | scipy.stats.fisher_exact |
-| 一元配置分散分析 | scipy.stats.f_oneway + 平方和は numpy で再計算 |
-| Tukey HSD | scipy.stats.tukey_hsd（p値・信頼区間） |
-| 二元配置分散分析（なし・あり） | statsmodels OLS + anova_lm（typ=2、バランス型データ） |
-| 回帰分析 | statsmodels OLS（係数・標準誤差・t値・p値・R²・F） |
-| Xbar-R 管理図 | numpy による平均・範囲・管理限界の再計算（係数 A2=0.729, D3=0, D4=2.282 は n=4 の標準値） |
-
-### 補足
-
-- テストデータはすべて `verify/expected.py` と `verify/test_stats.js` に同一のものが埋め込まれている。
-- 検証で不一致だった項目はゼロ（初回実行時に度数分布の階級境界と Tukey の「statistic」の定義解釈の違いが
-  期待値側にあり、期待値側を修正して全項目一致となった。JS 実装側の計算ミスによる不一致はなかった）。
 
 <!-- v2-start -->
 
@@ -414,3 +377,70 @@
 再現手順：`verify/` で `python expected_v2.py` → `node test_stats_v2.js` → `python compare_v2.py`（compare_v2.py はこのセクションだけを差し替える。v1 の compare.py を再実行した場合は、その後 compare_v2.py を再実行すること）。
 
 <!-- v2-end -->
+
+<!-- v3-start -->
+
+## v3 検証（管理図・推定検定／ノンパラメトリック／多変量／生存・時系列ほか）
+
+検証データは `verify/data_v3.json`（固定シード生成、`verify/gen_data_v3.py`）。期待値は `verify/expected_v3.py` が参照実装で計算し、`verify/test_stats_v3.js` の JS 実装値と `verify/compare_v3.py` が照合する。
+
+**合計: 356/356 項目一致**
+
+| 手法 | 照合先 | 項目数 | 結果 |
+|---|---|---|---|
+| 2標本KS | scipy ks_2samp | 2 | 全一致 |
+| ACF | statsmodels acf | 6 | 全一致 |
+| ADF検定 | statsmodels adfuller | 6 | 全一致 |
+| Cox回帰 | statsmodels PHReg | 6 | 全一致 |
+| PACF | statsmodels pacf (ywadjusted) | 6 | 全一致 |
+| ROC曲線 | sklearn roc_auc_score/roc_curve | 3 | 全一致 |
+| Shapiro-Wilk(n=12) | scipy shapiro | 2 | 全一致 |
+| Shapiro-Wilk(n=30) | scipy shapiro | 2 | 全一致 |
+| Xbar-s管理図 | JIS係数表による手計算 | 6 | 全一致 |
+| c管理図 | 手計算 | 3 | 全一致 |
+| np管理図 | 手計算 | 3 | 全一致 |
+| p管理図 | 手計算 | 4 | 全一致 |
+| u管理図 | 手計算 | 3 | 全一致 |
+| カッパ係数 | statsmodels cohens_kappa | 1 | 全一致 |
+| カプラン=マイヤー | lifelines KaplanMeierFitter＋Greenwood独立計算 | 31 | 全一致 |
+| クラスカル=ウォリス | scipy kruskal | 2 | 全一致 |
+| ケンドール順位相関 | scipy kendalltau | 6 | 全一致 |
+| コクラン=アーミテージ | 標準公式の独立実装 | 2 | 全一致 |
+| コクランQ | statsmodels cochrans_q | 2 | 全一致 |
+| サンプルサイズ | 手計算（z近似）／statsmodels NormalIndPower | 5 | 全一致 |
+| フリードマン | scipy friedmanchisquare | 2 | 全一致 |
+| ブルンナー=ムンツェル | scipy brunnermunzel | 2 | 全一致 |
+| マクネマー | statsmodels mcnemar | 5 | 全一致 |
+| マンテル=ヘンツェル | statsmodels StratifiedTable | 3 | 全一致 |
+| ヨンクヒール=タプストラ | 全割当て列挙による正確な平均・分散 | 5 | 全一致 |
+| リスク比・オッズ比 | statsmodels Table2x2 | 6 | 全一致 |
+| ログランク | lifelines logrank_test | 2 | 全一致 |
+| 中央値検定 | scipy median_test | 2 | 全一致 |
+| 傾向スコアマッチング | statsmodels Logit＋独立マッチング実装 | 14 | 全一致 |
+| 古典的MDS | 二重中心化の独立実装 | 31 | 全一致 |
+| 因子分析 | factor_analyzer (principal/varimax) | 14 | 全一致 |
+| 多項ロジスティック | statsmodels MNLogit | 13 | 全一致 |
+| 指数平滑Holt | 教科書の再帰式による独立実装 | 4 | 全一致 |
+| 指数平滑SES | statsmodels SimpleExpSmoothing（初期値固定） | 3 | 全一致 |
+| 数量化1類 | ダミー符号化＋statsmodels OLS | 5 | 全一致 |
+| 曲線あてはめ | 変換後OLSの独立実装 | 13 | 全一致 |
+| 正準相関 | statsmodels CanCorr＋固有問題の独立実装 | 10 | 全一致 |
+| 残差分析 | scipy chi2_contingency＋独立計算 | 6 | 全一致 |
+| 母分散の推定 | scipy chi2 | 3 | 全一致 |
+| 母分散の検定 | scipy chi2 | 2 | 全一致 |
+| 母比率の差 | statsmodels | 5 | 全一致 |
+| 母比率の推定 | statsmodels proportion_confint | 6 | 全一致 |
+| 母比率の検定 | statsmodels proportions_ztest / scipy binomtest | 3 | 全一致 |
+| 直交配列表 | 直交性のプログラム検証 | 14 | 全一致 |
+| 移動平均 | pandas rolling | 28 | 全一致 |
+| 線形判別分析 | sklearn LinearDiscriminantAnalysis | 38 | 全一致 |
+| 線形混合モデル | statsmodels MixedLM (ML) | 7 | 全一致 |
+| 順序ロジスティック | statsmodels OrderedModel | 9 | 全一致 |
+
+注記:
+- ADF の p 値は MacKinnon 応答曲面の臨界値（1%/5%/10%）の間の簡易内挿による近似で、検定統計量と臨界値は adfuller と厳密に照合している（p 値のみ緩い許容誤差）。
+- Holt 法は statsmodels の状態空間パラメータ化と当てはめ値の定義が異なるため、教科書の再帰式による独立実装と照合した。
+- ヨンクヒール=タプストラの J の平均・分散は、全ての群割当ての列挙による正確値と照合した。
+- 直交配列表（L4/L8/L9/L12/L16/L18/L27）は生成した全配列について直交性（水準バランスと列間直交）をプログラムで検証した。
+
+<!-- v3-end -->
