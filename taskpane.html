@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統計解析アドイン</title>
+<link rel="stylesheet" href="taskpane.css">
+<!-- Office.js（Excel 内でのみ有効。ブラウザ単体では読み込み失敗してもデモモードで動作する） -->
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="stats.js"></script>
+</head>
+<body>
+<header>
+  <h1>統計解析</h1>
+  <p id="modeLabel" class="mode">起動中…</p>
+</header>
+
+<section class="block">
+  <label for="methodSelect">手法</label>
+  <select id="methodSelect"></select>
+  <p id="methodHelp" class="help"></p>
+</section>
+
+<section class="block" id="excelBlock">
+  <button id="loadSelectionBtn" type="button">Excelの選択範囲を読み込む</button>
+  <p class="help">先にシート上でデータ範囲を選択してから押してください。</p>
+</section>
+
+<section class="block" id="pasteBlock">
+  <label for="dataInput">データ（タブ区切り／カンマ区切り／改行で貼り付け）</label>
+  <textarea id="dataInput" rows="9" spellcheck="false" placeholder="例）&#10;12.4&#10;11.8&#10;13.1"></textarea>
+  <button id="sampleBtn" type="button">サンプルデータを入れる</button>
+</section>
+
+<section class="block" id="paramBlock">
+  <div id="params"></div>
+</section>
+
+<section class="block">
+  <button id="runBtn" type="button" class="primary">実行</button>
+  <span id="dataInfo" class="help"></span>
+</section>
+
+<section class="block" id="resultBlock" hidden>
+  <h2 id="resultTitle"></h2>
+  <div id="resultBody"></div>
+  <p id="resultNotes" class="help"></p>
+  <div class="row">
+    <button id="writeBackBtn" type="button">結果をシートに書き戻す</button>
+    <button id="copyBtn" type="button">結果をコピー（TSV）</button>
+  </div>
+</section>
+
+<p id="errorBox" class="error" hidden></p>
+
+<footer>
+  <p class="help">計算はすべてこのアドイン内で実行されます（外部送信なし）。</p>
+</footer>
+
+<script src="taskpane.js"></script>
+</body>
+</html>

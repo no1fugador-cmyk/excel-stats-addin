@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xsi:type="TaskPaneApp">
+  <Id>bf2f2a52-c434-45ed-8167-83a11601cba2</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Self-hosted (personal)</ProviderName>
+  <DefaultLocale>ja-JP</DefaultLocale>
+  <DisplayName DefaultValue="統計解析"/>
+  <Description DefaultValue="Excel 上で基本的な統計解析（記述統計・検定・分散分析・回帰・管理図）を実行するアドイン"/>
+  <IconUrl DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/"/>
+  <AppDomains>
+    <AppDomain>https://no1fugador-cmyk.github.io/excel-stats-addin</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="TabStats">
+              <Group id="StatsGroup">
+                <Label resid="StatsGroup.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                <Control xsi:type="Button" id="TaskpaneButton">
+                  <Label resid="TaskpaneButton.Label"/>
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label"/>
+                    <Description resid="TaskpaneButton.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>StatsTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+              <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://no1fugador-cmyk.github.io/excel-stats-addin/"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="統計解析アドインを使い始めましょう"/>
+        <bt:String id="StatsGroup.Label" DefaultValue="統計解析"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="統計解析を開く"/>
+        <bt:String id="Tab.Label" DefaultValue="統計解析"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="リボンの「統計解析」タブからタスクペインを開き、データ範囲を選んで手法を実行できます。"/>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="統計解析タスクペインを表示します"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
